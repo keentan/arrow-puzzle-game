@@ -1,0 +1,273 @@
+:root {
+    --bg-color: #f4f4f9;
+    --arrow-color: #333;
+    --arrow-hover-color: #000;
+    --arrow-blocked-color: #aaa; /* Lighter/Faded for blocked if we want to show it subtlely, but user asked for "highlight removable" optional */
+    --highlight-color: #4a90e2;
+    --text-color: #2c3e50;
+    --font-family: 'Courier New', Courier, monospace; /* Monospace fits the text-based aesthetic */
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-color);
+    font-family: var(--font-family);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    user-select: none;
+}
+
+.game-container {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 10;
+}
+
+h1 {
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+.subtitle {
+    font-size: 0.9rem;
+    color: #7f8c8d;
+    margin: 5px 0 0 0;
+}
+
+.controls button {
+    background: none;
+    border: 1px solid var(--text-color);
+    padding: 8px 16px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+    margin-left: 10px;
+}
+
+.controls button:hover {
+    background-color: var(--text-color);
+    color: var(--bg-color);
+}
+
+#level-indicator {
+    margin-left: 20px;
+    font-weight: bold;
+}
+
+#game-board {
+    flex-grow: 1;
+    position: relative;
+    /* overflow: hidden; Removed to let arrows fly out freely */
+    cursor: default;
+}
+
+/* Wall Styling */
+.wall {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background-color: #bdc3c7;
+    border-radius: 4px;
+    box-shadow: inset 0 0 5px rgba(0,0,0,0.1);
+    z-index: 1;
+}
+
+/* Arrow Styling */
+.arrow {
+    position: absolute;
+    font-size: 24px;
+    width: 30px;
+    height: 30px;
+    line-height: 30px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s, opacity 0.3s, color 0.2s;
+    color: var(--arrow-color);
+    transform-origin: center;
+    font-weight: bold;
+    will-change: transform, opacity;
+}
+
+.arrow:hover {
+    transform: scale(1.2);
+    color: var(--arrow-hover-color);
+}
+
+/* Arrow Colors */
+.arrow.color-1 { color: #e74c3c; } /* Red */
+.arrow.color-2 { color: #3498db; } /* Blue */
+.arrow.color-3 { color: #2ecc71; } /* Green */
+.arrow.color-4 { color: #f1c40f; } /* Yellow */
+.arrow.color-5 { color: #9b59b6; } /* Purple */
+.arrow.color-6 { color: #e67e22; } /* Orange */
+
+.arrow.color-1:hover { color: #c0392b; }
+.arrow.color-2:hover { color: #2980b9; }
+.arrow.color-3:hover { color: #27ae60; }
+.arrow.color-4:hover { color: #f39c12; }
+.arrow.color-5:hover { color: #8e44ad; }
+.arrow.color-6:hover { color: #d35400; }
+
+/* Flying Animations */
+@keyframes fly-up {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    60% { opacity: 0.8; }
+    100% { transform: translateY(-50vh) scaleY(1.5); opacity: 0; }
+}
+
+@keyframes fly-down {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    60% { opacity: 0.8; }
+    100% { transform: translateY(50vh) scaleY(1.5); opacity: 0; }
+}
+
+@keyframes fly-left {
+    0% { transform: translateX(0) scale(1); opacity: 1; }
+    60% { opacity: 0.8; }
+    100% { transform: translateX(-50vw) scaleX(1.5); opacity: 0; }
+}
+
+@keyframes fly-right {
+    0% { transform: translateX(0) scale(1); opacity: 1; }
+    60% { opacity: 0.8; }
+    100% { transform: translateX(50vw) scaleX(1.5); opacity: 0; }
+}
+
+.arrow.fly-U { animation: fly-up 0.5s ease-in forwards; pointer-events: none; }
+.arrow.fly-D { animation: fly-down 0.5s ease-in forwards; pointer-events: none; }
+.arrow.fly-L { animation: fly-left 0.5s ease-in forwards; pointer-events: none; }
+.arrow.fly-R { animation: fly-right 0.5s ease-in forwards; pointer-events: none; }
+
+.arrow.highlighted {
+    color: var(--highlight-color);
+    text-shadow: 0 0 5px rgba(74, 144, 226, 0.5);
+}
+
+.arrow.blocked {
+    /* Optional: visual cue for blocked arrows if needed, currently unused to keep it clean */
+}
+
+/* Overlay */
+#message-overlay, #level-menu-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(244, 244, 249, 0.98);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 20;
+    transition: opacity 0.3s;
+}
+
+.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.message-content, .menu-content {
+    text-align: center;
+    max-width: 90%;
+}
+
+.menu-content {
+    width: 600px;
+    height: 80vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.menu-content h2 {
+    margin-bottom: 20px;
+}
+
+#level-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 15px;
+    overflow-y: auto;
+    padding: 10px;
+    flex-grow: 1;
+}
+
+.level-btn {
+    background: white;
+    border: 1px solid var(--text-color);
+    padding: 15px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.level-btn:hover {
+    background-color: var(--text-color);
+    color: var(--bg-color);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.level-btn span {
+    display: block;
+}
+
+.level-number {
+    font-weight: bold;
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+}
+
+.close-btn {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: var(--text-color);
+}
+
+.close-btn:hover {
+    transform: scale(1.1);
+}
+
+#next-level-btn, #menu-return-btn {
+    background-color: var(--text-color);
+    color: var(--bg-color);
+    border: none;
+    padding: 10px 20px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    margin-top: 20px;
+    margin-left: 10px;
+    font-family: inherit;
+}
+
+#next-level-btn:hover, #menu-return-btn:hover {
+    opacity: 0.8;
+}

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arrow Logic</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <header>
+            <h1>ARROW LOGIC</h1>
+            <p class="subtitle">Clear the board. Arrows fly only if their path is clear.</p>
+            <div class="controls">
+                <button id="menu-btn" title="Level Menu">☰ Levels</button>
+                <button id="restart-btn" title="Restart Level">↺ Restart</button>
+                <button id="hint-btn" title="Highlight Removable Arrows">? Hint</button>
+                <span id="level-indicator">Level 1</span>
+            </div>
+        </header>
+
+        <main id="game-board">
+            <!-- Arrows will be injected here -->
+        </main>
+
+        <div id="message-overlay" class="hidden">
+            <div class="message-content">
+                <h2 id="message-title">Level Complete</h2>
+                <button id="next-level-btn">Next Level →</button>
+                <button id="menu-return-btn">Return to Menu</button>
+            </div>
+        </div>
+
+        <div id="level-menu-overlay" class="hidden">
+            <div class="menu-content">
+                <h2>Select a Level</h2>
+                <button id="close-menu-btn" class="close-btn">×</button>
+                <div id="level-grid">
+                    <!-- Level buttons injected here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
